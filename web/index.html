@@ -148,6 +148,25 @@ img{max-width:100%}
 .btn-stop{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .install{display:flex;align-items:center;gap:12px;justify-content:space-between;background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:12px 14px;font-weight:600}
 .install button{background:var(--accent-ink);color:var(--accent);border:none;font-weight:700}
+details.sec>summary{font-family:var(--display);font-weight:600;font-size:20px;text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center;gap:10px}
+details.sec>summary small{font-family:var(--body);font-size:12px;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500;margin-left:auto}
+details.sec>summary::after{font-family:var(--body)}
+details.sec[open]>summary{padding-bottom:4px;border-bottom:1px solid var(--line)}
+.sec .card:not(.hero){border:none;padding:0;background:none}
+.sec .inner{display:flex;flex-direction:column;gap:14px}
+details.card>summary h3{display:inline}
+.mitem{border-bottom:1px solid var(--line);padding-bottom:12px}
+.mitem:last-child{border-bottom:none;padding-bottom:0}
+.mitem .btnrow button{flex:0 1 auto}
+.mpanel{background:var(--surface-2);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.rc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-block:10px;border-bottom:1px solid var(--line)}
+.rc-row:last-child{border-bottom:none}
+.rc-row .d{display:flex;flex-direction:column;min-width:0;flex:1 1 160px}
+.rc-row .d small{color:var(--muted);font-size:12px}
+.rc-late{color:var(--warn);font-weight:600}
+.pg-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pg-row>span{grid-column:1/-1}
+#rc-card .stat b{font-size:18px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -157,13 +176,14 @@ img{max-width:100%}
       <div class="logo" aria-hidden="true"><span>SR</span></div>
       <div><h1>Sobra Real</h1><small id="hoje-str"></small></div>
     </div>
-    <span class="chip">v0.9</span>
+    <span class="chip">v0.10</span>
   </header>
 
   <!-- HOJE -->
   <section class="tab" id="tab-hoje">
     <div class="install" id="up-bar" hidden><span id="up-txt">Nova versão do Sobra Real disponível</span><button type="button" id="up-btn">Atualizar</button></div>
     <div class="install" id="b-install" hidden><span id="install-txt">Instale o Sobra Real no seu celular</span><button type="button" id="install-btn">Instalar</button></div>
+    <div class="callout" id="dica" hidden><b>O Sobra Real ficou mais simples.</b> Os ganhos você lança pelo botão <b>Lançar ganhos do dia</b>. Manutenção e abastecimentos ficam na aba <b>Veículo</b>. Recebimentos, MEI, relatório e configurações ficam na aba <b>Mais</b>.<br><button type="button" class="btn-link" id="dica-ok">Entendi</button></div>
     <div class="card corre" id="corre-card">
       <div class="row"><h2>Corre de hoje</h2><span class="status s-ok" id="co-status" hidden><span class="live"></span>Contando</span></div>
       <div id="co-bat" hidden style="border:1px solid var(--warn);border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-direction:column;gap:8px">
@@ -194,20 +214,11 @@ img{max-width:100%}
       <div class="pills" id="h-pills"></div>
     </div>
 
-    <div class="card">
-      <div class="row"><h3>Meta do dia</h3><span class="val" id="m-meta"></span></div>
-      <div class="progress"><i id="m-bar" style="width:0%"></i></div>
-      <p class="note" id="m-txt"></p>
-      <p class="note" id="m-min" style="color:var(--fg)"></p>
-    </div>
+    <button type="button" class="btn-main" id="d-abrir">Lançar ganhos do dia</button>
 
-    <div class="card">
-      <h3>Para onde foi o dinheiro</h3>
-      <div class="ledger" id="h-ledger"></div>
-    </div>
-
-    <form class="card" id="f-dia" autocomplete="off">
-      <div class="row"><h2>Registrar o dia</h2><input type="date" id="d-data" style="width:auto"></div>
+    <form class="card" id="f-dia" autocomplete="off" hidden>
+      <div class="row"><h2>Ganhos do dia</h2><button type="button" class="btn-sm" id="d-fechar">Fechar</button></div>
+      <label class="f">Data<input type="date" id="d-data"></label>
       <div class="row"><h3>Ganhos por plataforma</h3><span class="val" id="d-total"></span></div>
       <div class="grid2" id="d-plats"></div>
       <p class="note" id="d-ant" hidden></p>
@@ -221,6 +232,18 @@ img{max-width:100%}
       <button type="submit" class="btn-main">Salvar dia</button>
       <p class="note" id="d-nota"></p>
     </form>
+
+    <div class="card">
+      <div class="row"><h3>Meta do dia</h3><span class="val" id="m-meta"></span></div>
+      <div class="progress"><i id="m-bar" style="width:0%"></i></div>
+      <p class="note" id="m-txt"></p>
+      <p class="note" id="m-min" style="color:var(--fg)"></p>
+    </div>
+
+    <details class="card">
+      <summary><h3>Para onde foi o dinheiro</h3></summary>
+      <div class="ledger" id="h-ledger"></div>
+    </details>
   </section>
 
   <!-- SEMANA -->
@@ -235,6 +258,17 @@ img{max-width:100%}
       <div class="progress"><i id="mt-mes-bar" style="width:0%"></i></div>
       <p class="note" id="mt-mes-t"></p>
     </div>
+    <div class="card" id="rc-card">
+      <div class="row"><h2>Recebimentos</h2><span class="note" id="rc-mes"></span></div>
+      <div class="grid3">
+        <div class="stat"><span>Ganhei</span><b id="rc-ganhei">–</b></div>
+        <div class="stat"><span>Recebi</span><b id="rc-recebi">–</b></div>
+        <div class="stat"><span>A receber</span><b id="rc-areceber">–</b></div>
+      </div>
+      <div id="rc-lista"></div>
+      <p class="note" id="rc-nota"></p>
+      <button type="button" class="btn-link" id="rc-cfg" style="align-self:flex-start">Configurar quando cada app paga</button>
+    </div>
     <div class="card">
       <div class="row"><h2>Últimos 7 dias</h2><span class="note" id="s-periodo"></span></div>
       <div class="grid2">
@@ -246,20 +280,10 @@ img{max-width:100%}
       <svg class="chart" id="s-chart" viewBox="0 0 340 180" role="img" aria-label="Gráfico de ganhos por dia"></svg>
       <div class="legend"><span><i style="background:var(--bar-ghost)"></i>O app mostrou</span><span><i style="background:var(--accent)"></i>Lucro real</span></div>
     </div>
-    <div class="card">
-      <h2>Relatório do mês</h2>
-      <p class="note">Um PDF com ganhos, km, custos e lucro do mês, para guardar ou mostrar a banco, imobiliária ou contador.</p>
-      <div class="grid2">
-        <label class="f">Mês<select id="r-mes"></select></label>
-        <label class="f">Seu nome no relatório<input id="r-nome" placeholder="Opcional"></label>
-      </div>
-      <button type="button" class="btn-main" id="r-gerar">Gerar relatório em PDF</button>
-      <p class="note" id="r-dica"></p>
-    </div>
-    <div class="card">
-      <h3>Dias registrados</h3>
+    <details class="card">
+      <summary><h3>Dias registrados</h3></summary>
       <div class="daylist" id="s-lista"></div>
-    </div>
+    </details>
   </section>
 
   <!-- VEÍCULO -->
@@ -271,9 +295,15 @@ img{max-width:100%}
     </div>
 
     <div class="card">
-      <div class="row"><h2 id="mo-caixa-t">Caixinha da moto</h2><b id="mo-caixa" style="font-family:var(--display);font-size:22px"></b></div>
-      <p class="note">Dinheiro que o desgaste já consumiu e que você deveria ter guardado para as próximas manutenções.</p>
+      <div class="row"><h2>Manutenção</h2><span class="note"><span id="mo-caixa-t">Caixinha</span>: <b id="mo-caixa"></b></span></div>
+      <p class="note">Quando fizer uma troca, toque em <b>Fiz a troca</b> para zerar o contador. Para mudar o intervalo ou o custo, toque em <b>Editar</b>.</p>
       <div class="maint" id="mo-itens"></div>
+      <button type="button" class="btn-sm" id="mo-add" style="align-self:flex-start">+ Adicionar item</button>
+      <div class="mpanel" id="mo-add-p" hidden>
+        <label class="f">Nome do item<input id="mo-add-n" placeholder="Ex.: Bateria"></label>
+        <div class="grid2"><label class="f">A cada (km)<input id="mo-add-km" inputmode="numeric" placeholder="10000"></label><label class="f">Custo<div class="prefix"><input id="mo-add-v" inputmode="decimal" placeholder="0,00"></div></label></div>
+        <div class="btnrow"><button type="button" class="btn-sm" id="mo-add-ok">Adicionar</button><button type="button" class="btn-sm" id="mo-add-x">Cancelar</button></div>
+      </div>
     </div>
 
     <form class="card fuel" id="f-abast">
@@ -292,18 +322,14 @@ img{max-width:100%}
       <div class="daylist" id="ab-lista"></div>
     </form>
 
-    <form class="card" id="f-manut">
-      <h3>Fiz uma manutenção</h3>
-      <div class="grid2">
-        <label class="f">Serviço<select id="mn-item"></select></label>
-        <label class="f">Valor pago<div class="prefix"><input id="mn-valor" inputmode="decimal" placeholder="0,00"></div></label>
-      </div>
-      <label class="f">Data<input type="date" id="mn-data"></label>
-      <button type="submit">Registrar manutenção</button>
-    </form>
+    <button type="button" class="btn-link" id="mo-cfg" style="align-self:flex-start">Alterar consumo, combustível e custos fixos</button>
+  </section>
 
-    <form class="card" id="f-cfg">
-      <h2>Meu veículo</h2>
+  <!-- MAIS -->
+  <section class="tab" id="tab-mais" hidden>
+    <details class="card sec" id="sec-cfg">
+      <summary>Perfil, metas e custos</summary>
+    <form class="inner" id="f-cfg">
       <label class="f">Com o que você trabalha<select id="c-vei"><option value="moto">Moto</option><option value="carro">Carro</option><option value="bike">Bicicleta</option></select></label>
       <label class="f">O que você faz<select id="c-trab"><option value="entrega">Entregas</option><option value="passageiro">Corridas com passageiros</option></select></label>
       <div class="f"><span>Apps em que você roda</span><div class="chips" id="c-apps" style="margin-top:6px"></div></div>
@@ -326,29 +352,22 @@ img{max-width:100%}
           <label class="f">Desvalorização (R$ por km)<input id="c-deprec" inputmode="decimal"></label>
         </div>
       </details>
-      <details>
-        <summary>Peças e intervalos de troca</summary>
-        <div id="c-itens" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"></div>
-      </details>
       <button type="submit" class="btn-main">Salvar configurações</button>
     </form>
+    </details>
 
-    <div class="card">
-      <h2>Seus dados</h2>
-      <p class="note">Tudo fica guardado só neste celular. Faça um backup de vez em quando e guarde o arquivo no Google Drive ou no WhatsApp.</p>
-      <div class="btnrow">
-        <button type="button" id="b-export">Baixar backup</button>
-        <button type="button" id="b-import">Restaurar backup</button>
-      </div>
-      <input type="file" id="f-import" accept=".json,application/json" hidden>
-      <button type="button" class="danger" id="b-reset">Apagar todos os dados</button>
-      <div class="btnrow" id="up-row" hidden><button type="button" id="b-update">Verificar atualização</button></div>
-      <p class="note" id="up-info">Sobra Real · versão 0.9.5</p>
-    </div>
-  </section>
+    <details class="card sec" id="sec-rec">
+      <summary>Quando cada app paga</summary>
+      <form class="inner" id="f-rec">
+        <p class="note">Diga como cada app paga você. O lucro do dia continua igual; o app passa a mostrar na aba Semana quanto você tem a receber e quando cai.</p>
+        <div id="pg-lista" style="display:flex;flex-direction:column;gap:12px"></div>
+        <button type="submit" class="btn-main">Salvar</button>
+      </form>
+    </details>
 
-  <!-- MEI -->
-  <section class="tab" id="tab-mei" hidden>
+    <details class="card sec" id="sec-mei">
+      <summary>MEI <small id="sec-mei-s"></small></summary>
+      <div class="inner">
     <div class="toggle" role="group" aria-label="Situação do MEI">
       <button type="button" id="t-sem" aria-pressed="true">Ainda não tenho MEI</button>
       <button type="button" id="t-com" aria-pressed="false">Já sou MEI</button>
@@ -404,6 +423,36 @@ img{max-width:100%}
         <span class="tag" style="align-self:flex-start;margin:0">Emissão de nota: próxima versão</span>
       </div>
     </div>
+      </div>
+    </details>
+
+    <details class="card sec" id="sec-rel">
+      <summary>Relatório do mês em PDF</summary>
+      <div class="inner">
+        <p class="note">Um PDF com ganhos, km, custos e lucro do mês, para guardar ou mostrar a banco, imobiliária ou contador.</p>
+        <div class="grid2">
+          <label class="f">Mês<select id="r-mes"></select></label>
+          <label class="f">Seu nome no relatório<input id="r-nome" placeholder="Opcional"></label>
+        </div>
+        <button type="button" class="btn-main" id="r-gerar">Gerar relatório em PDF</button>
+        <p class="note" id="r-dica"></p>
+      </div>
+    </details>
+
+    <details class="card sec" id="sec-dados">
+      <summary>Seus dados e backup</summary>
+    <div class="inner">
+      <p class="note">Tudo fica guardado só neste celular. Faça um backup de vez em quando e guarde o arquivo no Google Drive ou no WhatsApp.</p>
+      <div class="btnrow">
+        <button type="button" id="b-export">Baixar backup</button>
+        <button type="button" id="b-import">Restaurar backup</button>
+      </div>
+      <input type="file" id="f-import" accept=".json,application/json" hidden>
+      <button type="button" class="danger" id="b-reset">Apagar todos os dados</button>
+      <div class="btnrow" id="up-row" hidden><button type="button" id="b-update">Verificar atualização</button></div>
+      <p class="note" id="up-info">Sobra Real · versão 0.10.0</p>
+    </div>
+    </details>
   </section>
 </div>
 
@@ -412,7 +461,7 @@ img{max-width:100%}
     <button role="tab" data-tab="hoje" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Hoje</button>
     <button role="tab" data-tab="semana" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Semana</button>
     <button role="tab" data-tab="moto" aria-selected="false" id="tab-vei"></button>
-    <button role="tab" data-tab="mei" aria-selected="false"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>MEI</button>
+    <button role="tab" data-tab="mais" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
   </div>
 </nav>
 <div class="toast" id="toast" role="status"></div>
@@ -440,7 +489,7 @@ img{max-width:100%}
     <label class="check"><input type="checkbox" id="su-mei">Já tenho MEI</label>
     <label class="check"><input type="checkbox" id="su-exemplo">Mostrar alguns dias de exemplo para conhecer o app</label>
     <button type="submit" class="btn-main">Começar</button>
-    <p class="note">Você pode mudar tudo isso depois na aba do seu veículo.</p>
+    <p class="note">Você pode mudar tudo isso depois na aba Mais.</p>
   </form>
 </div>
 
@@ -507,6 +556,7 @@ try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
 const novo=!S||!S.cfg;
 if(novo){S={cfg:JSON.parse(JSON.stringify(DEF)),dias:[],manut:[],abast:[]}}
 if(!Array.isArray(S.abast))S.abast=[];
+if(!S.receb||typeof S.receb!=='object')S.receb={};
 if(!S.cfg.veiculo)S.cfg.veiculo='moto';
 /* Cópia de segurança no armazenamento do Android (não some se o sistema limpar o navegador interno;
    entra no backup automático do Google) */
@@ -560,8 +610,8 @@ function fillForm(data){const d=S.dias.find(x=>x.data===data);$('d-data').value=
 function applyLabels(){const v=V(),c=S.cfg;
   buildPlats();
   document.querySelectorAll('.lbl-un').forEach(e=>e.textContent=UN().Un);
-  $('d-nota').textContent=v.fuel?`O combustível e o desgaste ${v.de} são calculados pelos km, com base na aba ${v.rot}.`:`O desgaste ${v.de} é calculado pelos km, com base na aba ${v.rot}.`;
-  $('tab-vei').innerHTML=`<svg viewBox="0 0 24 24">${ICON[c.veiculo]}</svg>${v.rot}`;
+  $('d-nota').textContent=v.fuel?`O combustível e o desgaste ${v.de} são calculados pelos km, com base na aba Veículo.`:`O desgaste ${v.de} é calculado pelos km, com base na aba Veículo.`;
+  $('tab-vei').innerHTML=`<svg viewBox="0 0 24 24">${ICON[c.veiculo]}</svg>Veículo`;
   $('mo-caixa-t').textContent='Caixinha '+v.de;
   document.querySelectorAll('.fuel').forEach(e=>e.hidden=!v.fuel);
   $('c-docs-l').firstElementChild.textContent=v.docsLbl;
@@ -573,13 +623,13 @@ function renderHoje(){
   $('d-total').textContent=r.bruto>0?'Total '+brl(r.bruto):'';
   document.querySelector('#tab-hoje .hero .eyebrow').textContent=isToday?'No seu bolso hoje':'No seu bolso em '+dataBR(d.data);
   $('h-lucro').textContent=brl(r.lucro,0); $('h-lucro').classList.toggle('neg',r.lucro<0);
-  $('h-sub').textContent=r.bruto>0?`O app mostrou ${brl(r.bruto)}. ${V().rot==='Bike'?'Bike':V().rot}, custos fixos e gastos do dia levaram ${brl(r.custo)}.`:'Preencha os ganhos e os km abaixo para ver o seu lucro de verdade.';
+  $('h-sub').textContent=r.bruto>0?`O app mostrou ${brl(r.bruto)}. ${V().rot==='Bike'?'Bike':V().rot}, custos fixos e gastos do dia levaram ${brl(r.custo)}.`:'Toque em Lançar ganhos do dia para ver o seu lucro de verdade.';
   $('h-pills').innerHTML=`<span class="pill"><b>${brl(r.hora)}</b>/hora</span><span class="pill"><b>${brl(r.porKm)}</b>/km</span><span class="pill"><b>${fmt(d.entregas)}</b>${UN().un}</span>`;
   const pct=c.meta>0?Math.max(0,Math.min(100,r.lucro/c.meta*100)):0;
   $('m-meta').textContent=brl(c.meta,0); $('m-bar').style.width=pct+'%';
   $('m-min').innerHTML=`Para bater a meta, aceite ${UN().un} acima de <b>${brl(minKm())}/km</b>.`;
   const falta=c.meta-r.lucro;
-  if(r.bruto<=0) $('m-txt').textContent=`Meta de lucro líquido: ${brl(c.meta,0)}. Ajuste na aba ${V().rot}.`;
+  if(r.bruto<=0) $('m-txt').textContent=`Meta de lucro líquido: ${brl(c.meta,0)}. Ajuste em Mais › Perfil, metas e custos.`;
   else if(falta<=0) $('m-txt').textContent=`Meta batida. Você passou ${brl(-falta)} do objetivo.`;
   else {
     const partes=[];
@@ -687,7 +737,7 @@ function renderSemana(){
 }
 $('s-lista').addEventListener('click',e=>{
   const ed=e.target.dataset.edit,del=e.target.dataset.del;
-  if(ed){fillForm(ed);go('hoje');renderHoje()}
+  if(ed){fillForm(ed);go('hoje');renderHoje();abrirForm(false)}
   if(del){ if(e.target.dataset.confirm){S.dias=S.dias.filter(d=>d.data!==del);save();renderAll();toast('Dia apagado')}
     else{e.target.dataset.confirm='1';e.target.textContent='Confirmar';setTimeout(()=>{if(e.target.isConnected){delete e.target.dataset.confirm;e.target.textContent='Apagar'}},3000)} }
 });
@@ -741,17 +791,39 @@ function renderMoto(){
     const resta=it.km-rodado, p=Math.min(100,rodado/it.km*100);
     const cls=resta<=0?'s-bad':resta<it.km*0.15?'s-warn':'s-ok';
     const txt=resta<=0?`Atrasado ${fmt(-resta)} km`:`Faltam ${fmt(resta)} km`;
-    html.push(`<div class="mitem"><div class="row"><span>${it.nome} <span class="tag">a cada ${fmt(it.km)} km</span></span><span class="status ${cls}">${txt}</span></div><div class="progress ${resta<=0?'over':''}"><i style="width:${p}%"></i></div></div>`);
+    const id=esc(it.id);
+    html.push(`<div class="mitem"><div class="row"><b>${esc(it.nome)}</b><span class="status ${cls}">${txt}</span></div><div class="progress ${resta<=0?'over':''}"><i style="width:${p}%"></i></div>
+      <small class="note">A cada ${fmt(it.km)} km · custo ${brl(it.valor)}${ult?' · última troca em '+new Date(ult.data+'T12:00:00').toLocaleDateString('pt-BR'):''}</small>
+      <div class="btnrow"><button type="button" class="btn-sm" data-mfeito="${id}">Fiz a troca</button><button type="button" class="btn-sm" data-medit="${id}">Editar</button></div>
+      <div class="mpanel" id="mf-${id}" hidden><div class="grid2"><label class="f">Data<input type="date" id="mf-d-${id}" value="${today}"></label><label class="f">Valor pago<div class="prefix"><input id="mf-v-${id}" inputmode="decimal" value="${inStr(it.valor)}"></div></label></div>
+        <div class="btnrow"><button type="button" class="btn-sm" data-mfok="${id}">Registrar troca</button><button type="button" class="btn-sm" data-mx="${id}">Cancelar</button></div></div>
+      <div class="mpanel" id="me-${id}" hidden><label class="f">Nome<input id="me-n-${id}" value="${esc(it.nome)}"></label><div class="grid2"><label class="f">A cada (km)<input id="me-km-${id}" inputmode="numeric" value="${it.km}"></label><label class="f">Custo<div class="prefix"><input id="me-v-${id}" inputmode="decimal" value="${inStr(it.valor)}"></div></label></div>
+        <div class="btnrow"><button type="button" class="btn-sm" data-meok="${id}">Salvar</button><button type="button" class="btn-sm" data-mx="${id}">Cancelar</button><button type="button" class="btn-sm danger" data-mdel="${id}">Remover item</button></div></div></div>`);
   });
-  $('mo-itens').innerHTML=html.join('');
+  $('mo-itens').innerHTML=html.join('')||'<p class="note">Nenhum item de manutenção. Toque em Adicionar item.</p>';
   $('mo-caixa').textContent=brl(caixa);
-  $('mn-item').innerHTML=c.itens.map(i=>`<option value="${i.id}">${i.nome}</option>`).join('');
 }
+$('mo-itens').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=S.cfg;
+  const fecha=id=>{$('mf-'+id).hidden=true;$('me-'+id).hidden=true};
+  if(d.mfeito){fecha(d.mfeito);$('mf-'+d.mfeito).hidden=false}
+  else if(d.medit){fecha(d.medit);$('me-'+d.medit).hidden=false}
+  else if(d.mx)fecha(d.mx);
+  else if(d.mfok){const id=d.mfok;S.manut.push({item:id,valor:numIn($('mf-v-'+id).value),data:$('mf-d-'+id).value||today});save();renderAll();toast('Troca registrada. Contador zerado.')}
+  else if(d.meok){const id=d.meok,it=c.itens.find(i=>i.id===id);if(!it)return;
+    it.nome=$('me-n-'+id).value.trim()||it.nome;it.km=Math.max(1,Math.round(numIn($('me-km-'+id).value))||it.km);it.valor=numIn($('me-v-'+id).value);save();renderAll();toast('Item salvo')}
+  else if(d.mdel){if(!b.dataset.confirm){b.dataset.confirm='1';b.textContent='Toque de novo para remover';return}
+    c.itens=c.itens.filter(i=>i.id!==d.mdel);save();renderAll();toast('Item removido')}});
+$('mo-add').addEventListener('click',()=>{$('mo-add-p').hidden=false;$('mo-add').hidden=true;$('mo-add-n').focus()});
+$('mo-add-x').addEventListener('click',()=>{$('mo-add-p').hidden=true;$('mo-add').hidden=false});
+$('mo-add-ok').addEventListener('click',()=>{const n=$('mo-add-n').value.trim(),km=Math.round(numIn($('mo-add-km').value));
+  if(!n||!(km>0)){toast('Preencha o nome e a cada quantos km');return}
+  S.cfg.itens.push({id:'u'+Date.now(),nome:n,km,valor:numIn($('mo-add-v').value)});save();
+  ['mo-add-n','mo-add-km','mo-add-v'].forEach(i=>$(i).value='');$('mo-add-p').hidden=true;$('mo-add').hidden=false;renderAll();toast('Item adicionado')});
+$('mo-cfg').addEventListener('click',()=>abrirSec('sec-cfg'));
 function fillCfg(){const c=S.cfg;
   $('c-trab').value=TR();chips($('c-apps'),PLS().filter(a=>APPS.includes(a)));
   $('c-vei').value=c.veiculo;$('c-vei-nota').hidden=true;$('c-consumo').value=inStr(c.consumo);$('c-gas').value=inStr(c.gas);$('c-meta').value=inStr(c.meta);$('c-dias').value=c.dias;
   $('c-parcela').value=inStr(c.parcela);$('c-docs').value=inStr(c.docs);$('c-cel').value=inStr(c.cel);$('c-deprec').value=inStr(c.deprec);
-  $('c-itens').innerHTML=c.itens.map(i=>`<div class="grid3" style="align-items:end"><span style="font-weight:600;align-self:center">${i.nome}</span><label class="f">A cada (km)<input id="ci-km-${i.id}" inputmode="numeric" value="${i.km}"></label><label class="f">Custo<div class="prefix"><input id="ci-v-${i.id}" inputmode="decimal" value="${inStr(i.valor)}"></div></label></div>`).join('');
   $('c-fatant').value=inStr(c.fatAnt);$('c-minkm').value=inStr(c.minKm||0);
   $('c-metasem').value=inStr(c.metaSem||0);$('c-metames').value=inStr(c.metaMes||0);
 }
@@ -761,14 +833,10 @@ $('f-cfg').addEventListener('submit',e=>{e.preventDefault();const c=S.cfg;
   const nv=$('c-vei').value;
   const ap=chipsSel($('c-apps'));if(!ap.length){toast('Escolha pelo menos um app');return}
   c.trabalho=$('c-trab').value;c.plats=ap.concat(['outros','gorjeta']);
-  if(nv!==c.veiculo){applyVehicle(nv);save();applyLabels();fillCfg();fillForm($('d-data').value||today);renderAll();toast(`Pronto: agora com ${VEI[nv].rot.toLowerCase()}. Confira os custos.`);return}
+  if(nv!==c.veiculo){applyVehicle(nv);save();applyLabels();fillCfg();renderPgCfg();fillForm($('d-data').value||today);renderAll();toast(`Pronto: agora com ${VEI[nv].rot.toLowerCase()}. Confira os custos.`);return}
   c.consumo=numIn($('c-consumo').value)||DEF.consumo;c.gas=numIn($('c-gas').value);c.meta=numIn($('c-meta').value);c.dias=Math.max(1,Math.round(numIn($('c-dias').value))||24);
   c.parcela=numIn($('c-parcela').value);c.docs=numIn($('c-docs').value);c.cel=numIn($('c-cel').value);c.deprec=numIn($('c-deprec').value);c.minKm=numIn($('c-minkm').value);c.metaSem=numIn($('c-metasem').value);c.metaMes=numIn($('c-metames').value);
-  c.itens.forEach(i=>{i.km=Math.max(1,numIn($('ci-km-'+i.id).value));i.valor=numIn($('ci-v-'+i.id).value)});
-  save();applyLabels();fillForm($('d-data').value||today);renderAll();toast('Configurações salvas')});
-$('f-manut').addEventListener('submit',e=>{e.preventDefault();
-  const m={item:$('mn-item').value,valor:numIn($('mn-valor').value),data:$('mn-data').value||today};
-  S.manut.push(m);save();$('mn-valor').value='';renderAll();toast('Manutenção registrada. Contador zerado.')});
+  save();applyLabels();renderPgCfg();fillForm($('d-data').value||today);renderAll();toast('Configurações salvas')});
 
 /* ---------- MEI ---------- */
 function setMei(v){S.cfg.mei=v;save();$('t-com').setAttribute('aria-pressed',v);$('t-sem').setAttribute('aria-pressed',!v);$('mei-com').hidden=!v;$('mei-sem').hidden=v;renderAll()}
@@ -798,10 +866,75 @@ function renderMei(){
 }
 $('c-fatant').addEventListener('change',()=>{S.cfg.fatAnt=numIn($('c-fatant').value);save();renderMei()});
 
+/* ---------- RECEBIMENTOS (diário, semanal, quinzenal, mensal) ---------- */
+const PG_T={diario:'No mesmo dia',semanal:'Por semana',quinzenal:'Por quinzena',mensal:'Por mês'};
+const WD=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const PG_PLATS=()=>PLS().filter(p=>p!=='gorjeta');
+function pagCfg(p){const g=(S.cfg.pag||{})[p];return g&&PG_T[g.tipo]?g:{tipo:'diario'}}
+/* dia em que o ganho de um dia cai na conta */
+function dataPag(p,dia){const g=pagCfg(p);
+  if(g.tipo==='semanal'){const dow=new Date(dia+'T12:00:00').getDay();const dom=addDays(dia,(7-dow)%7);const w=g.dia==null?3:+g.dia;return addDays(dom,w===0?7:w)}
+  if(g.tipo==='quinzenal'){const d=+dia.slice(8,10),y=+dia.slice(0,4),m=+dia.slice(5,7);
+    const fecha=d<=15?dia.slice(0,8)+'15':iso(new Date(y,m,0,12));return addDays(fecha,g.dia==null?5:+g.dia)}
+  if(g.tipo==='mensal'){const y=+dia.slice(0,4),m=+dia.slice(5,7);const dd=Math.min(28,Math.max(1,g.dia==null?5:+g.dia));return iso(new Date(y,m,dd,12))}
+  return dia}
+function recebiveis(){const out={};
+  S.dias.forEach(d=>PG_PLATS().forEach(p=>{if(!(d[p]>0)||pagCfg(p).tipo==='diario')return;
+    const pd=dataPag(p,d.data),k=p+'|'+pd;const x=out[k]||(out[k]={k,p,pd,valor:0,dias:0,ini:d.data,fim:d.data});
+    x.valor+=d[p];x.dias++;if(d.data<x.ini)x.ini=d.data;if(d.data>x.fim)x.fim=d.data}));
+  return Object.values(out).map(x=>(x.rec=S.receb[x.k]||null,x)).sort((a,b)=>a.pd.localeCompare(b.pd))}
+const dm=s=>new Date(s+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+function renderRec(){
+  const mes=today.slice(0,7),lst=recebiveis(),temPrazo=PG_PLATS().some(p=>pagCfg(p).tipo!=='diario');
+  const dMes=S.dias.filter(d=>d.data.slice(0,7)===mes);
+  const ganhei=dMes.reduce((a,d)=>a+calcDia(d).bruto,0);
+  const naHora=dMes.reduce((a,d)=>a+PLAT.reduce((b,p)=>b+((p==='gorjeta'||pagCfg(p).tipo==='diario')?(d[p]||0):0),0),0);
+  const caiu=Object.values(S.receb).filter(r=>r&&r.data&&r.data.slice(0,7)===mes).reduce((a,r)=>a+(r.valor||0),0);
+  const pend=lst.filter(x=>!x.rec),aRec=pend.reduce((a,x)=>a+x.valor,0);
+  $('rc-mes').textContent=nomeMes(mes);
+  $('rc-ganhei').textContent=brl(ganhei,0);$('rc-recebi').textContent=brl(naHora+caiu,0);$('rc-areceber').textContent=brl(aRec,0);
+  if(!temPrazo){$('rc-lista').innerHTML='';$('rc-nota').textContent='Hoje todos os seus apps estão como pagamento no mesmo dia. Se algum paga por semana, quinzena ou mês, configure abaixo.';return}
+  const recentes=lst.filter(x=>x.rec).sort((a,b)=>b.rec.data.localeCompare(a.rec.data)).slice(0,3);
+  const linha=(x,i)=>{const per=x.ini===x.fim?dm(x.ini):dm(x.ini)+' a '+dm(x.fim);
+    if(x.rec){const dif=x.rec.valor-x.valor;return `<div class="rc-row"><div class="d"><b>${esc(PLATS[x.p])}</b><small>Ganhos de ${per} · recebido em ${dm(x.rec.data)}${Math.abs(dif)>=0.01?' · diferença de '+brl(dif):''}</small></div><div style="display:flex;gap:8px;align-items:center"><b>${brl(x.rec.valor)}</b><button type="button" class="btn-sm" data-rcundo="${esc(x.k)}">Desfazer</button></div></div>`}
+    const st=x.pd<today?`<span class="rc-late">Era para cair em ${dm(x.pd)}</span>`:x.pd===today?'<span class="rc-late">Cai hoje</span>':'Cai em '+dataBR(x.pd);
+    return `<div class="rc-row"><div class="d"><b>${esc(PLATS[x.p])}</b><small>Ganhos de ${per} (${x.dias} ${x.dias>1?'dias':'dia'}) · ${st}</small></div><div style="display:flex;gap:8px;align-items:center"><b>${brl(x.valor)}</b><button type="button" class="btn-sm" data-rcok="${i}">Recebi</button></div>
+      <div class="mpanel" id="rc-p-${i}" hidden style="flex:1 1 100%"><label class="f">Quanto caiu na conta<div class="prefix"><input id="rc-v-${i}" inputmode="decimal" value="${inStr(Math.round(x.valor*100)/100)}"></div></label>
+      <div class="btnrow"><button type="button" class="btn-sm" data-rcconf="${i}" data-k="${esc(x.k)}">Confirmar</button></div></div></div>`};
+  $('rc-lista').innerHTML=pend.map(linha).join('')+recentes.map((x,j)=>linha(x,'r'+j)).join('');
+  $('rc-nota').textContent=pend.length?'Quando o dinheiro cair, toque em Recebi e confira se o valor bateu.':'Nada a receber no momento.'}
+$('rc-lista').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.rcok!=null){$('rc-p-'+d.rcok).hidden=false;$('rc-v-'+d.rcok).focus()}
+  else if(d.rcconf!=null){S.receb[d.k]={valor:numIn($('rc-v-'+d.rcconf).value),data:today};save();renderRec();toast('Recebimento confirmado')}
+  else if(d.rcundo){delete S.receb[d.rcundo];save();renderRec();toast('Recebimento desfeito')}});
+$('rc-cfg').addEventListener('click',()=>abrirSec('sec-rec'));
+function renderPgCfg(){
+  $('pg-lista').innerHTML=PG_PLATS().map(p=>{const g=pagCfg(p);
+    const param=g.tipo==='semanal'?`<label class="f">Cai toda<select id="pg-d-${p}">${WD.map((w,i)=>`<option value="${i}" ${(g.dia==null?3:+g.dia)===i?'selected':''}>${w}</option>`).join('')}</select></label>`
+      :g.tipo==='quinzenal'?`<label class="f">Dias depois de fechar<input id="pg-d-${p}" inputmode="numeric" value="${g.dia==null?5:g.dia}"></label>`
+      :g.tipo==='mensal'?`<label class="f">Dia do mês seguinte<input id="pg-d-${p}" inputmode="numeric" value="${g.dia==null?5:g.dia}"></label>`:'<span></span>';
+    return `<div class="pg-row"><span style="font-weight:600;align-self:center">${esc(PLATS[p])}</span><label class="f">Recebe<select id="pg-t-${p}" data-pg="${p}">${Object.keys(PG_T).map(t=>`<option value="${t}" ${g.tipo===t?'selected':''}>${PG_T[t]}</option>`).join('')}</select></label>${param}</div>`}).join('')
+    +'<p class="note">Semanal: a semana vai de segunda a domingo e cai no dia escolhido da semana seguinte. Quinzenal: fecha no dia 15 e no fim do mês.</p>'}
+$('pg-lista').addEventListener('change',e=>{const p=e.target.dataset.pg;if(!p)return;S.cfg.pag=S.cfg.pag||{};S.cfg.pag[p]={tipo:e.target.value};renderPgCfg()});
+$('f-rec').addEventListener('submit',e=>{e.preventDefault();const pg={};
+  PG_PLATS().forEach(p=>{const t=$('pg-t-'+p).value,di=$('pg-d-'+p);pg[p]={tipo:t};if(di)pg[p].dia=Math.round(numIn(di.value))});
+  S.cfg.pag=pg;save();renderAll();toast('Recebimentos salvos. Veja na aba Semana.')});
+/* dica da nova organização (uma vez) */
+if(!novo&&!S.cfg.dica10)$('dica').hidden=false;
+$('dica-ok').addEventListener('click',()=>{S.cfg.dica10=true;save();$('dica').hidden=true});
+
 /* ---------- geral ---------- */
-function renderAll(){$('tab-vei').setAttribute('aria-selected',!$('tab-moto').hidden);renderHoje();renderSemana();renderMoto();renderAbast();renderMei()}
+function renderAll(){$('tab-vei').setAttribute('aria-selected',!$('tab-moto').hidden);renderHoje();renderSemana();renderMoto();renderAbast();renderMei();renderRec();
+  $('sec-mei-s').textContent=S.cfg.mei?'DAS e limite anual':'vale a pena?';
+  const tem=S.dias.some(x=>x.data===($('d-data').value||today)&&!x.exemplo);$('d-abrir').textContent=tem?'Editar ganhos do dia':'Lançar ganhos do dia'}
 function go(t){document.querySelectorAll('section.tab').forEach(s=>s.hidden=s.id!=='tab-'+t);
   document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));window.scrollTo(0,0)}
+function abrirSec(id){go('mais');const d=$(id);d.open=true;setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)}
+function abrirForm(foco){$('f-dia').hidden=false;$('d-abrir').hidden=true;
+  setTimeout(()=>{$('f-dia').scrollIntoView({behavior:'smooth',block:'start'});if(foco){const f=document.querySelector('#d-plats input');if(f)f.focus()}},80)}
+function fecharForm(){$('f-dia').hidden=true;$('d-abrir').hidden=false}
+$('d-abrir').addEventListener('click',()=>abrirForm(true));
+$('d-fechar').addEventListener('click',()=>{fecharForm();fillForm(today);renderAll()});
 document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
 let tt;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
 
@@ -809,11 +942,11 @@ $('f-dia').addEventListener('input',renderHoje);
 $('d-data').addEventListener('change',()=>{fillForm($('d-data').value||today);renderHoje()});
 $('f-dia').addEventListener('submit',e=>{e.preventDefault();const d=formDia();
   if(!d.km&&!PLAT.some(p=>d[p])){toast('Preencha ao menos os ganhos ou os km');return}
-  delete d.exemplo;S.dias=S.dias.filter(x=>x.data!==d.data);S.dias.push(d);save();renderAll();toast('Dia salvo')});
+  delete d.exemplo;S.dias=S.dias.filter(x=>x.data!==d.data);S.dias.push(d);save();fecharForm();renderAll();window.scrollTo({top:0,behavior:'smooth'});toast('Dia salvo')});
 
 $('hoje-str').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
-$('mn-data').value=today;$('ab-data').value=today;
-applyLabels();fillForm(today);fillCfg();renderAll();
+$('ab-data').value=today;
+applyLabels();fillForm(today);fillCfg();renderPgCfg();renderAll();
 
 /* ---------- corre (km automático) ---------- */
 const NATIVE=!!(window.Capacitor&&window.Capacitor.registerPlugin&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
@@ -910,7 +1043,7 @@ $('co-stop').addEventListener('click',e=>{const b=e.currentTarget,c=S.corre;if(!
   $('co-odo-ini').value='';$('co-odo-fim').value='';
   save();fillForm(data);renderAll();renderCorre();
   toast(km?`Corre encerrado: ${fmt(km,1)} km em ${fmtTempo(horas*3600000)}. Agora informe os ganhos.`:`Corre encerrado: ${fmtTempo(horas*3600000)}. Informe os km e os ganhos.`);
-  setTimeout(()=>{$('f-dia').scrollIntoView({behavior:'smooth'});const f=document.querySelector('#d-plats input');if(f)f.focus()},400)});
+  setTimeout(()=>abrirForm(true),300)});
 renderCorre();
 if(S.corre&&S.corre.ativo&&S.corre.modo==='gps'&&NATIVE){startWatcher()}
 if(NATIVE)document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderCorre();checkBateria()}});
@@ -930,14 +1063,14 @@ $('f-setup').addEventListener('submit',e=>{e.preventDefault();const c=S.cfg;
   if(VEI[suV].fuel){c.consumo=numIn($('su-consumo').value)||VEI[suV].consumo;c.gas=numIn($('su-gas').value)||DEF.gas}
   c.meta=numIn($('su-meta').value)||VEI[suV].meta;c.mei=$('su-mei').checked;
   if($('su-exemplo').checked){S.dias=sampleDays(suV);S.manut=[{data:addDays(today,-20),item:VEI[suV].itens[0].id,valor:VEI[suV].itens[0].valor,exemplo:true}]}
-  save();$('setup').hidden=true;applyLabels();fillCfg();
+  save();$('setup').hidden=true;applyLabels();fillCfg();renderPgCfg();
   if($('su-exemplo').checked){fillForm(S.dias[S.dias.length-1].data)}else fillForm(today);
   renderAll();toast('Tudo pronto. Bom corre!')});
 
 /* ---------- atualização do app (Android) ---------- */
 const BUILD=parseInt('__BUILD__',10)||0;
 const LOJA='__LOJA__'==='1'; /* versão da Play Store: a loja cuida das atualizações */
-const VER='0.9.5';
+const VER='0.10.0';
 const UP_API='https://api.github.com/repos/ddtank09zinho-ux/meu-corre/releases/latest';
 const UP_APK='https://github.com/ddtank09zinho-ux/meu-corre/releases/latest/download/meu-corre.apk';
 let upNova=null;
@@ -969,8 +1102,8 @@ $('b-import').addEventListener('click',()=>$('f-import').click());
 $('f-import').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);const d=j.dados||j;
     if(!d.cfg||!Array.isArray(d.dias))throw 0;
-    S={cfg:Object.assign(JSON.parse(JSON.stringify(DEF)),d.cfg),dias:d.dias,manut:d.manut||[],abast:d.abast||[]};
-    if(!S.cfg.veiculo)S.cfg.veiculo='moto';save();applyLabels();fillCfg();fillForm(today);renderAll();toast(`Backup restaurado: ${S.dias.length} dias`)}
+    S={cfg:Object.assign(JSON.parse(JSON.stringify(DEF)),d.cfg),dias:d.dias,manut:d.manut||[],abast:d.abast||[],receb:d.receb||{}};
+    if(!S.cfg.veiculo)S.cfg.veiculo='moto';save();applyLabels();fillCfg();renderPgCfg();fillForm(today);renderAll();toast(`Backup restaurado: ${S.dias.length} dias`)}
   catch(err){toast('Este arquivo não é um backup do Sobra Real')}};r.readAsText(f);e.target.value=''});
 $('b-reset').addEventListener('click',e=>{const b=e.currentTarget;
   if(b.dataset.confirm){try{localStorage.removeItem(KEY)}catch(_){ }
